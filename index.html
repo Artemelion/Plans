@@ -1,0 +1,66 @@
+<div class="page">
+    <div class="todo-box">
+        <h1 class="title">Список дел</h1>
+
+        <ul class="task-list">
+            <li
+                *ngFor="let task of tasks; trackBy: trackTask"
+                class="task-item"
+                [ngClass]="getTaskClasses(task)"
+                [ngStyle]="getTaskStyles(task)"
+            >
+                <button
+                    type="button"
+                    class="checkbox"
+                    [ngClass]="getCheckboxClasses(task)"
+                    (click)="changeTaskStatus(task)"
+                >
+                    <span *ngIf="task.isDone">✓</span>
+                </button>
+
+                <span
+                    class="task-text"
+                    [ngClass]="getTaskTextClasses(task)"
+                >
+                    {{ task.title }}
+                </span>
+
+                <button
+                    type="button"
+                    class="delete-button"
+                    (click)="removeTask(task)"
+                >
+                    <img
+                        src="assets/trash.png"
+                        alt="Удалить"
+                        class="delete-icon"
+                    >
+                </button>
+            </li>
+        </ul>
+
+        <div class="add-block">
+            <input
+                type="text"
+                class="task-input"
+                placeholder="Например, новая задача"
+                [(ngModel)]="newTaskText"
+                (keyup.enter)="addTask()"
+            >
+
+            <button
+                type="button"
+                class="add-button"
+                (click)="addTask()"
+            >
+                Добавить
+            </button>
+        </div>
+
+        <div class="info">
+            <span>Всего: {{ tasks.length }}</span>
+            <span>Выполнено: {{ getCompletedCount() }}</span>
+            <span>Осталось: {{ getActiveCount() }}</span>
+        </div>
+    </div>
+</div>
